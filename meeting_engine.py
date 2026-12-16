@@ -16,6 +16,7 @@ import tf_keras as keras
 
 BASE_DIR = Path(__file__).resolve().parent
 WEIGHTS_PATH = BASE_DIR / "face_classifier.weights.h5"
+MODEL_PATH = BASE_DIR / "face_classifier.keras"
 LABELS_PATH = BASE_DIR / "class_names.json"
 MEMBERS_JSON_PATH = BASE_DIR / "parliament_members.json"
 OUTPUT_DIR = BASE_DIR / "outputs"
@@ -58,6 +59,39 @@ def build_classifier(input_dim: int, num_classes: int) -> keras.Model:
     ])
 
 
+def _normalized_seat_id(value: object) -> str | None:
+    seat = str(value).strip().upper().replace("-", "").replace(" ", "")
+    if len(seat) != 2 or seat[0] not in "ABCDEFG" or seat[1] not in "12345":
+        return None
+    return seat
+
+
+def _seated_attendance_counts(
+    seat_records: list[dict],
+    all_members: list[str],
+    present_members: set[str],
+) -> tuple[int, int, int, int]:
+    if seat_records:
+        seated_names = []
+        occupied_seats = set()
+        for record in seat_records:
+            name = str(record.get("Name", "")).strip()
+            seat_id = _normalized_seat_id(record.get("Seat", ""))
+            if name and seat_id:
+                if name not in seated_names:
+                    seated_names.append(name)
+                occupied_seats.add(seat_id)
+    else:
+        seated_names = all_members[:35]
+        occupied_seats = set(range(min(len(seated_names), 35)))
+
+    present_count = sum(name in present_members for name in seated_names)
+    total_count = len(seated_names)
+    absent_count = total_count - present_count
+    empty_count = max(35 - len(occupied_seats), 0)
+    return present_count, absent_count, total_count, empty_count
+
+
 def style_seating_dataframe(df: pd.DataFrame):
     def _style_cell(val):
         text = str(val)
@@ -87,6 +121,8 @@ class MeetingEngine:
         self.question: str = ""
         self.voting_open: bool = False
         self.votes: dict[str, str] = {}
+        self.voting_round_id: str = ""
+        self._vote_authorizations: dict[str, tuple[str, str, float]] = {}
 
         self.latest_frame_bgr: np.ndarray | None = None
         self.latest_frame_at: float | None = None
@@ -164,6 +200,7 @@ class MeetingEngine:
             "question": "",
             "voting_open": False,
             "votes": {},
+            "voting_round_id": "",
         }
 
     def log_attendance(self, name: str, status: str = "PRESENT", source: str = "Face Recognition"):
@@ -264,6 +301,7 @@ class MeetingEngine:
             "question": self.question,
             "voting_open": self.voting_open,
             "votes": self.votes,
+            "voting_round_id": self.voting_round_id,
         }
         tmp_path = STATE_FILE_PATH.with_suffix(".tmp")
         tmp_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -281,6 +319,7 @@ class MeetingEngine:
             self.question = str(data.get("question", ""))
             self.voting_open = bool(data.get("voting_open", False))
             self.votes = dict(data.get("votes", {}))
+            self.voting_round_id = str(data.get("voting_round_id", ""))
         except Exception:
             pass
 
@@ -296,6 +335,7 @@ class MeetingEngine:
             self.question = str(data.get("question", ""))
             self.voting_open = bool(data.get("voting_open", False))
             self.votes = dict(data.get("votes", {}))
+            self.voting_round_id = str(data.get("voting_round_id", ""))
         except Exception:
             pass
 
@@ -505,11 +545,16 @@ class MeetingEngine:
 
     def _recognition_loop(self):
         try:
-            model = build_classifier(
-                input_dim=512,
-                num_classes=len(self.class_names),
-            )
-            model.load_weights(str(WEIGHTS_PATH))
+            model = keras.models.load_model(str(MODEL_PATH), compile=False)
+            if model.input_shape[-1] != 512:
+                raise ValueError(
+                    f"Face model expects {model.input_shape[-1]} inputs; expected 512."
+                )
+            if model.output_shape[-1] != len(self.class_names):
+                raise ValueError(
+                    f"Face model has {model.output_shape[-1]} classes; "
+                    f"expected {len(self.class_names)}."
+                )
         except (OSError, ValueError, RuntimeError) as exc:
             with self.lock:
                 self.face_recognition_status = (
@@ -793,6 +838,8 @@ class MeetingEngine:
             self.question = text.strip()
             self.voting_open = True
             self.votes = {}
+            self.voting_round_id = uuid.uuid4().hex
+            self._vote_authorizations.clear()
             self._persist_state()
 
     def close_voting(self):
@@ -812,6 +859,8 @@ class MeetingEngine:
             self.question = ""
             self.voting_open = False
             self.votes = {}
+            self.voting_round_id = ""
+            self._vote_authorizations.clear()
             if clear_mic_requests:
                 self.mic_requests = []
             if clear_discussion:
@@ -830,6 +879,101 @@ class MeetingEngine:
             self.votes[voter_id] = choice
             self._persist_state()
             return True, f"Recorded vote: {choice}"
+
+    def reset_login_verification(self, session_id: str) -> None:
+        with self.lock:
+            self._latest_recognitions.pop(session_id, None)
+            self._login_candidates.pop(session_id, None)
+            self._login_boxes.pop(session_id, None)
+            self._login_statuses.pop(session_id, None)
+            self._login_rearm_required.discard(session_id)
+            self._vote_authorizations.pop(session_id, None)
+        with self._queue_condition:
+            self._pending_frames.pop(session_id, None)
+            try:
+                self._pending_sessions.remove(session_id)
+            except ValueError:
+                pass
+
+    def authorize_member_vote(
+        self,
+        session_id: str,
+        member_name: str,
+        voting_round_id: str,
+    ) -> bool:
+        recognition = self.get_latest_recognition(session_id)
+        if recognition is None or recognition.get("name") != member_name:
+            return False
+
+        with self.lock:
+            self._sync_from_disk_unlocked()
+            if (
+                not self.voting_open
+                or not self.question
+                or not voting_round_id
+                or voting_round_id != self.voting_round_id
+            ):
+                return False
+
+            matching_members = [
+                member
+                for member in self.seat_records
+                if member.get("Name") == member_name
+            ]
+            try:
+                is_member = (
+                    len(matching_members) == 1
+                    and int(matching_members[0].get("is_admin", -1)) == 0
+                )
+            except (TypeError, ValueError):
+                is_member = False
+            if not is_member or member_name in self.votes:
+                return False
+
+            self._vote_authorizations[session_id] = (
+                member_name,
+                voting_round_id,
+                time.monotonic() + 90,
+            )
+            return True
+
+    def cast_verified_vote(
+        self,
+        session_id: str,
+        choice: str,
+        voting_round_id: str,
+    ) -> tuple[bool, str]:
+        if choice not in {"Yes", "No", "Abstain"}:
+            return False, "Invalid choice."
+        with self.lock:
+            self._sync_from_disk_unlocked()
+            authorization = self._vote_authorizations.get(session_id)
+            if (
+                authorization is None
+                or authorization[1] != voting_round_id
+                or authorization[2] < time.monotonic()
+                or voting_round_id != self.voting_round_id
+            ):
+                self._vote_authorizations.pop(session_id, None)
+                return False, "Verify your face again before voting."
+            if not self.voting_open or not self.question:
+                self._vote_authorizations.pop(session_id, None)
+                return False, "Voting is currently closed."
+
+            member_name = authorization[0]
+            if member_name in self.votes:
+                self._vote_authorizations.pop(session_id, None)
+                return False, "This member has already voted in this round."
+
+            self.votes[member_name] = choice
+            self._vote_authorizations.pop(session_id, None)
+            self._persist_state()
+            return True, f"Recorded vote: {choice}"
+
+    def has_member_voted(self, member_name: str) -> bool:
+        with self.lock:
+            self._sync_from_disk_unlocked()
+            return member_name in self.votes
 
     def get_frame_copy(self) -> tuple[np.ndarray | None, str | None]:
         with self.lock:
@@ -870,6 +1014,16 @@ class MeetingEngine:
             absent = [m for m in self.all_members if m not in self.present_members]
             total_members = len(self.all_members)
             present_count = len(present)
+            (
+                seated_present_count,
+                seated_absent_count,
+                seated_total_count,
+                empty_count,
+            ) = _seated_attendance_counts(
+                self.seat_records,
+                self.all_members,
+                self.present_members,
+            )
             quorum_ok = total_members > 0 and (present_count * 3 >= total_members * 2)
 
             yes_count = sum(1 for v in self.votes.values() if v == "Yes")
@@ -880,10 +1034,14 @@ class MeetingEngine:
                 "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "question": self.question,
                 "voting_open": self.voting_open,
+                "voting_round_id": self.voting_round_id,
                 "total_members": total_members,
                 "present_count": present_count,
                 "absent_count": len(absent),
-                "empty_count": max(37 - total_members, 0),
+                "seated_present_count": seated_present_count,
+                "seated_absent_count": seated_absent_count,
+                "seated_total_count": seated_total_count,
+                "empty_count": empty_count,
                 "present_members": present,
                 "absent_members": absent,
                 "quorum_ok": quorum_ok,

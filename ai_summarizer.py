@@ -191,7 +191,18 @@ def render_ai_summarizer():
     if "ai_generated_summary" in st.session_state:
         st.divider()
         st.markdown("### AI Generated Summary")
-        st.markdown(st.session_state.ai_generated_summary)
+        st.html(
+            """
+            <style>
+              .st-key-ai_summary_result {
+                background-color: #FFFFFF;
+                color: #111827;
+              }
+            </style>
+            """
+        )
+        with st.container(border=True, key="ai_summary_result"):
+            st.markdown(st.session_state.ai_generated_summary)
         download_columns = st.columns(2)
         download_columns[0].download_button(
             "Download TXT",

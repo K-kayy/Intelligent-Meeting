@@ -3850,5 +3850,14 @@
     "Role": "Admin",
     "Attendance": "PRESENT",
     "Source": "Face Recognition"
+  },
+  {
+    "timestamp": "2026-12-16 15:50:08",
+    "Member_ID": "MP-21",
+    "Name": "Daw Win Pa Pa",
+    "Seat": "E-2",
+    "Role": "Admin",
+    "Attendance": "PRESENT",
+    "Source": "Face Recognition"
   }
 ]

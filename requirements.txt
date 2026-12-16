@@ -1,13 +1,12 @@
 streamlit
 deepface
-tensorflow
-tf-keras
+tensorflow==2.22.0
+tf-keras==2.22.0
 opencv-python-headless
 numpy
 pandas
 openpyxl
 python-docx
-supabase
 google-genai
 PyMuPDF
 python-dotenv

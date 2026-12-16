@@ -120,11 +120,23 @@ def render_common_attendance(snap: dict):
         render_member_controls(snap)
 
     with right:
-        render_voting(snap, member_view=True)
+        @st.fragment(run_every="2s")
+        def live_member_voting():
+            render_voting(
+                active_engine.get_summary(),
+                member_view=True,
+                session_id=st.session_state.face_login_session_id,
+            )
+
+        live_member_voting()
         render_member_finish_controls()
 
 
-def render_voting(snap: dict, member_view: bool = False):
+def render_voting(
+    snap: dict,
+    member_view: bool = False,
+    session_id: str | None = None,
+):
     st.subheader("Voting")
     if snap["question"]:
         st.info(f"**အဆို:** {snap['question']}")
@@ -140,40 +152,118 @@ def render_voting(snap: dict, member_view: bool = False):
     )
     can_vote = bool(snap["voting_open"] and snap["question"])
 
-    vote_columns = st.columns(3)
-    if vote_columns[0].button(
-        "ထောက်ခံ",
-        disabled=not can_vote,
-        width="stretch",
-        key="dashboard_vote_yes",
-    ):
-        ok, message = active_engine.cast_vote(
-            st.session_state.voter_id,
-            "Yes",
-        )
-        (st.success if ok else st.warning)(message)
-    if vote_columns[1].button(
-        "ကြားနေ",
-        disabled=not can_vote,
-        width="stretch",
-        key="dashboard_vote_abstain",
-    ):
-        ok, message = active_engine.cast_vote(
-            st.session_state.voter_id,
-            "Abstain",
-        )
-        (st.success if ok else st.warning)(message)
-    if vote_columns[2].button(
-        "ကန့်ကွက်",
-        disabled=not can_vote,
-        width="stretch",
-        key="dashboard_vote_no",
-    ):
-        ok, message = active_engine.cast_vote(
-            st.session_state.voter_id,
-            "No",
-        )
-        (st.success if ok else st.warning)(message)
+    if member_view:
+        round_id = str(snap.get("voting_round_id", ""))
+        member_name = str(st.session_state.dashboard_member or "")
+        round_state_key = "member_vote_verification_round"
+        verified_state_key = "member_vote_verified_round"
+        if st.session_state.get(round_state_key) != round_id:
+            if session_id and round_id:
+                active_engine.reset_login_verification(session_id)
+            st.session_state[round_state_key] = round_id
+            st.session_state[verified_state_key] = None
+
+        if can_vote and round_id and session_id:
+            if active_engine.has_member_voted(member_name):
+                st.info("You have already voted in this round.")
+                st.session_state[verified_state_key] = None
+            else:
+                st.info("Verify your face to unlock voting.")
+                frame = browser_camera_frame(
+                    key=f"face_vote_camera_{session_id}",
+                    boxes=active_engine.get_login_boxes(session_id),
+                )
+                if frame is not None:
+                    active_engine.submit_login_frame(session_id, frame)
+
+                recognition_status = active_engine.get_face_recognition_status(
+                    session_id
+                )
+                if recognition_status:
+                    if recognition_status.startswith("Loading"):
+                        st.info(recognition_status)
+                    else:
+                        st.warning(recognition_status)
+
+                recognition = active_engine.get_latest_recognition(session_id)
+                is_verified = (
+                    st.session_state.get(verified_state_key) == round_id
+                )
+                if recognition:
+                    recognized_name = str(recognition["name"])
+                    if recognized_name != member_name:
+                        st.session_state[verified_state_key] = None
+                        st.warning(
+                            "The recognized face does not match the signed-in member."
+                        )
+                    elif active_engine.authorize_member_vote(
+                        session_id,
+                        member_name,
+                        round_id,
+                    ):
+                        st.session_state[verified_state_key] = round_id
+                        is_verified = True
+
+                if is_verified:
+                    st.success(f"Face verified: {member_name}")
+                    vote_columns = st.columns(3)
+                    vote_choices = (
+                        ("ထောက်ခံ", "Yes"),
+                        ("ကြားနေ", "Abstain"),
+                        ("ကန့်ကွက်", "No"),
+                    )
+                    for column, (label, choice) in zip(vote_columns, vote_choices):
+                        if column.button(
+                            label,
+                            width="stretch",
+                            key=f"dashboard_member_vote_{choice.lower()}",
+                        ):
+                            ok, message = active_engine.cast_verified_vote(
+                                session_id,
+                                choice,
+                                round_id,
+                            )
+                            (st.success if ok else st.warning)(message)
+                            if ok:
+                                st.session_state[verified_state_key] = None
+                                st.rerun()
+                else:
+                    st.caption("Keep your face in the camera view to verify.")
+    else:
+        vote_columns = st.columns(3)
+        if vote_columns[0].button(
+            "ထောက်ခံ",
+            disabled=not can_vote,
+            width="stretch",
+            key="dashboard_vote_yes",
+        ):
+            ok, message = active_engine.cast_vote(
+                st.session_state.voter_id,
+                "Yes",
+            )
+            (st.success if ok else st.warning)(message)
+        if vote_columns[1].button(
+            "ကြားနေ",
+            disabled=not can_vote,
+            width="stretch",
+            key="dashboard_vote_abstain",
+        ):
+            ok, message = active_engine.cast_vote(
+                st.session_state.voter_id,
+                "Abstain",
+            )
+            (st.success if ok else st.warning)(message)
+        if vote_columns[2].button(
+            "ကန့်ကွက်",
+            disabled=not can_vote,
+            width="stretch",
+            key="dashboard_vote_no",
+        ):
+            ok, message = active_engine.cast_vote(
+                st.session_state.voter_id,
+                "No",
+            )
+            (st.success if ok else st.warning)(message)
 
     if member_view:
         metric_labels = ("စုစုပေါင်း", "ထောက်ခံ", "ကြားနေ", "ကန့်ကွက်")

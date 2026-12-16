@@ -23,10 +23,16 @@ def render_attendance_summary(summary: dict | None) -> None:
     if summary is None:
         return
 
-    present_count = int(summary.get("present_count", 0))
-    absent_count = int(summary.get("absent_count", 0))
-    total_members = int(summary.get("total_members", present_count + absent_count))
-    empty_count = int(summary.get("empty_count", max(37 - total_members, 0)))
+    present_count = int(
+        summary.get("seated_present_count", summary.get("present_count", 0))
+    )
+    absent_count = int(
+        summary.get("seated_absent_count", summary.get("absent_count", 0))
+    )
+    total_members = int(
+        summary.get("seated_total_count", present_count + absent_count)
+    )
+    empty_count = int(summary.get("empty_count", max(35 - total_members, 0)))
 
     attendance_table = pd.DataFrame(
         [
