@@ -1,15 +1,18 @@
 import csv
 from collections import deque
 from datetime import datetime
+from io import BytesIO
 import json
 from pathlib import Path
 import threading
 import time
 import uuid
+import zipfile
 import cv2
 from deepface import DeepFace
 from deepface.modules.exceptions import SpoofDetected
 from docx import Document
+import h5py
 import numpy as np
 import pandas as pd
 import tf_keras as keras
@@ -57,6 +60,70 @@ def build_classifier(input_dim: int, num_classes: int) -> keras.Model:
         keras.layers.Dropout(0.3),
         keras.layers.Dense(num_classes, activation="softmax"),
     ])
+
+
+def _load_classifier_weights_from_archive(
+    model_path: Path,
+    num_classes: int,
+) -> keras.Model:
+    model = build_classifier(input_dim=512, num_classes=num_classes)
+    dense_layers = [
+        layer for layer in model.layers if isinstance(layer, keras.layers.Dense)
+    ]
+    layer_weights: dict[str, dict[int, np.ndarray]] = {}
+
+    def collect_weights(name, item):
+        if not isinstance(item, h5py.Dataset):
+            return
+        parts = name.replace("\\", "/").strip("/").split("/")
+        if len(parts) != 4 or parts[0] != "layers" or parts[2] != "vars":
+            return
+        try:
+            variable_index = int(parts[3])
+        except ValueError:
+            return
+        layer_weights.setdefault(parts[1], {})[variable_index] = item[()]
+
+    with zipfile.ZipFile(model_path) as archive:
+        weights_data = archive.read("model.weights.h5")
+    with h5py.File(BytesIO(weights_data), "r") as weights_file:
+        weights_file.visititems(collect_weights)
+
+    for layer in dense_layers:
+        expected_shapes = [tuple(weight.shape) for weight in layer.get_weights()]
+        matching_weights = [
+            weights
+            for weights in layer_weights.values()
+            if set(weights) >= {0, 1}
+            and [tuple(weights[index].shape) for index in (0, 1)] == expected_shapes
+        ]
+        if len(matching_weights) != 1:
+            raise ValueError(
+                f"Expected one archived weight set for layer '{layer.name}', "
+                f"found {len(matching_weights)}."
+            )
+        layer.set_weights([matching_weights[0][0], matching_weights[0][1]])
+
+    return model
+
+
+def load_face_classifier(model_path: Path, num_classes: int) -> keras.Model:
+    try:
+        return keras.models.load_model(str(model_path), compile=False)
+    except (OSError, ValueError, RuntimeError) as model_error:
+        try:
+            return _load_classifier_weights_from_archive(model_path, num_classes)
+        except (
+            OSError,
+            ValueError,
+            RuntimeError,
+            KeyError,
+            zipfile.BadZipFile,
+        ) as weights_error:
+            raise RuntimeError(
+                f"Full model loading failed ({model_error}); "
+                f"direct weight loading failed ({weights_error})."
+            ) from weights_error
 
 
 def _normalized_seat_id(value: object) -> str | None:
@@ -545,7 +612,7 @@ class MeetingEngine:
 
     def _recognition_loop(self):
         try:
-            model = keras.models.load_model(str(MODEL_PATH), compile=False)
+            model = load_face_classifier(MODEL_PATH, len(self.class_names))
             if model.input_shape[-1] != 512:
                 raise ValueError(
                     f"Face model expects {model.input_shape[-1]} inputs; expected 512."

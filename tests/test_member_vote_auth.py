@@ -1,9 +1,16 @@
 import threading
 import time
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
-from meeting_engine import MeetingEngine, _seated_attendance_counts
+import numpy as np
+
+from meeting_engine import (
+    MODEL_PATH,
+    MeetingEngine,
+    load_face_classifier,
+    _seated_attendance_counts,
+)
 
 
 def make_engine() -> MeetingEngine:
@@ -134,6 +141,20 @@ class SeatedAttendanceCountTests(unittest.TestCase):
             ),
             (4, 26, 30, 5),
         )
+
+
+class FaceClassifierLoadingTests(unittest.TestCase):
+    def test_uses_direct_weights_when_keras_archive_loading_fails(self):
+        with patch(
+            "meeting_engine.keras.models.load_model",
+            side_effect=ValueError("incompatible HDF5 paths"),
+        ):
+            model = load_face_classifier(MODEL_PATH, num_classes=32)
+        predictions = model.predict(np.zeros((1, 512), dtype=np.float32), verbose=0)
+
+        self.assertEqual(predictions.shape, (1, 32))
+        self.assertTrue(np.isfinite(predictions).all())
+        np.testing.assert_allclose(predictions.sum(axis=1), [1.0], atol=1e-6)
 
 
 if __name__ == "__main__":
