@@ -1,0 +1,226 @@
+[
+  {
+    "Member_ID": "MP-01",
+    "Name": "Daw Thet Nandar Win",
+    "Seat": "A-1",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-02",
+    "Name": "Daw Khin Khin Thin",
+    "Seat": "A-2",
+    "Constituency": "Mandalay Region",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-03",
+    "Name": "Daw Thin Myat Mon",
+    "Seat": "A-3",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-04",
+    "Name": "U Wunna Aung",
+    "Seat": "A-4",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-05",
+    "Name": "Daw Ei Thinzar Phyo Oo",
+    "Seat": "A-5",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-06",
+    "Name": "Naw Morry Wint Wint Tun",
+    "Seat": "B-1",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-07",
+    "Name": "Daw Thet Htar Hay Mun",
+    "Seat": "B-2",
+    "Constituency": "Magway Region",
+    "is_admin": 1
+  },
+  {
+    "Member_ID": "MP-08",
+    "Name": "Daw Khin Nandar Myo",
+    "Seat": "B-3",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-09",
+    "Name": "Dr. Yee Phyo Mon",
+    "Seat": "B-4",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-10",
+    "Name": "Daw Hnin Khet Wai",
+    "Seat": "B-5",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-11",
+    "Name": "Daw Aye Aye Aung",
+    "Seat": "C-1",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-12",
+    "Name": "Daw Shwe Ni Win",
+    "Seat": "C-2",
+    "Constituency": "Naypyitaw Union Territory",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-13",
+    "Name": "U Aung Myint Myat",
+    "Seat": "C-3",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-14",
+    "Name": "Daw Thidar Pyae",
+    "Seat": "C-4",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-15",
+    "Name": "Daw Hsu Htoo Naing",
+    "Seat": "D-1",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-16",
+    "Name": "Daw Hnin Yu Mon",
+    "Seat": "D-2",
+    "Constituency": "Yangon Region",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-17",
+    "Name": "Daw Hnin Hnin Wai",
+    "Seat": "D-3",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-18",
+    "Name": "U Toe Khant",
+    "Seat": "D-4",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-19",
+    "Name": "U Sixx Ye Yint",
+    "Seat": "D-5",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-20",
+    "Name": "U Ye Htut Hlaing",
+    "Seat": "E-1",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-21",
+    "Name": "Daw Win Pa Pa",
+    "Seat": "E-2",
+    "Constituency": "Sagaing Region",
+    "is_admin": 1
+  },
+  {
+    "Member_ID": "MP-22",
+    "Name": "U Aung Ko Oo",
+    "Seat": "E-3",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-23",
+    "Name": "U Min Naing",
+    "Seat": "E-4",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-24",
+    "Name": "U Lin Ko",
+    "Seat": "E-5",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-25",
+    "Name": "Daw Ju Thet Chal Soe",
+    "Seat": "F-1",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-26",
+    "Name": "U Zaw Latt",
+    "Seat": "F-2",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-27",
+    "Name": "Daw Yoon Thiri Wai",
+    "Seat": "F-3",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-28",
+    "Name": "Daw Theingi Oo",
+    "Seat": "F-4",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-29",
+    "Name": "Saw Nay Linn Htet",
+    "Seat": "F-5",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "MP-30",
+    "Name": "Daw Ei Thet Htar Kyaw",
+    "Seat": "G-1",
+    "Constituency": "",
+    "is_admin": 0
+  },
+  {
+    "Member_ID": "",
+    "Name": "Dr. Zu Zu Aung",
+    "Seat": "",
+    "Constituency": "",
+    "is_admin": 1
+  },
+  {
+    "Member_ID": "",
+    "Name": "U Thet Naing Tun",
+    "Seat": "",
+    "Constituency": "",
+    "is_admin": 1
+  }
+]

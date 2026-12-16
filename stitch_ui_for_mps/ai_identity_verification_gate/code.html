@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Identity Verification For Pyidaungsu Hluttaw Session — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00236F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A8A',
+        'light-on-primary-container': '#90A8FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#004D47',
+        'light-tertiary': '#4B1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#6B6D78',
+        'light-outline-variant': '#C5C5D3',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#90A8FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#00504A',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C5C5D3',
+        'dark-outline': '#8F909D',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4059AA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Chakra+Petch:wght@600;700&amp;family=Noto+Sans+Myanmar:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } body, .font-body, .font-headline, .font-title, .font-label { font-family: 'Pyidaungsu', 'Noto Sans Myanmar', 'Plus Jakarta Sans', 'Archivo', sans-serif; } .font-square { font-family: 'Chakra Petch', sans-serif; }</style>
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface-container-lowest" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task Flow Header -->
+    
+
+    <!-- Centered Verification Workspace -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Top emblem row: left logo, center text, right logo -->
+      <div class="grid grid-cols-[72px_1fr_72px] sm:grid-cols-[112px_1fr_112px] items-center gap-gutter-md">
+        <div class="flex items-center justify-start">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0qDGMu-iAv3FUC4Cj7bEgEplJhi7vb4r5pvEi74wD80dBzwLjpaIV_j4soCVyAFlEugkD3txn9ASF1SGWyuQFDFrixXItxziR05mQbiAvO8oi5ScS4ZGzfp7bCANnPAfIPStMGys5C5_EpVMTqo4VrFVaMv-TtHatTut_3GSHDnghfwKeKg5ngG6maMQr636BoGMOAFD5oBnTJiNZIbIAddvSeumMKUVwc1hhQ9UmNI4DBe7URE7v" alt="Pyidaungsu Hluttaw Logo" class="h-16 sm:h-24 w-auto object-contain">
+        </div>
+        <div class="flex flex-col items-center justify-center text-center gap-gutter-xs">
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary text-balance">ပြည်ထောင်စုသမ္မတမြန်မာနိုင်ငံတော်</p>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary-container text-balance">ပြည်ထောင်စုလွှတ်တော်</p>
+        </div>
+        <div class="flex items-center justify-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgHBu5uVo9jo7WeOZkNsmnYGbhtvBanEGSKQUBP3lkZW0xB1ZChojkdTIf2cNJqbRSNLiicnatdBkR6x5ermiNxneE9qxNZ3IPL42R8AIy-FZ6fYm0BqUPGtFpy5qFIaCCN3ft0nZTJeCiqNLjb8kJt5hzj3Um0Njh7zyi9uHESpgmM7pK0AypSeE7FbsfQj_4fc4xpofANz3ewnWmc1s8y1UB0wWHevO_m9_1XEyDCYtiPsd3R1H5-A" alt="Republic of the Union of Myanmar Emblem" class="h-16 sm:h-24 w-auto object-contain">
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs p-gutter-lg rounded border border-light-primary bg-light-primary-container">
+        <span data-design-text-token="mono-sm" class="font-body text-mono-sm text-light-inverse-primary">ပြည်ထောင်စုလွှတ်တော် အစည်းအဝေး</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-primary">ပြည်ထောင်စုလွှတ်တော် အစည်းအဝေးအတွက် AI ဖြင့် ကိုယ်ရေးအချက်အလက် စိစစ်ခြင်း</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary max-w-prose">ပြည်ထောင်စုလွှတ်တော် အစည်းအဝေးခန်းမအတွင်းသို့ မဝင်ရောက်မီ သင်၏ ကိုယ်ရေးအချက်အလက်နှင့် သက်ရှိထင်ရှားရှိမှုကို အတည်ပြုပါ။ ဇီဝမက်ထရစ်ပုံရိပ်များကို ယာယီသာ စိစစ်မည်ဖြစ်ပြီး သိမ်းဆည်းထားမည်မဟုတ်ပါ။</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Camera & Liveness Frame (7 cols) -->
+        <section class="lg:col-span-7 p-gutter-xl rounded bg-light-primary-container border border-light-primary flex flex-col justify-between gap-gutter-lg h-full">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">တိုက်ရိုက် ဇီဝမက်ထရစ် ပုံရိပ်</h2>
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              <span>စိစစ်ရန် အသင့်ဖြစ်ပါပြီ</span>
+            </span>
+          </div>
+
+          <!-- Camera Viewport Frame -->
+          <div class="aspect-video w-full rounded bg-light-surface-container-lowest border border-light-inverse-primary flex flex-col items-center justify-center gap-gutter-md p-gutter-xl relative">
+            <div class="w-32 h-32 rounded-full border-2 border-dashed border-light-secondary flex items-center justify-center bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-display-lg text-light-secondary" aria-hidden="true">face_retouching_natural</span>
+            </div>
+            <div class="text-center flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">သင်၏ မျက်နှာကို ဘောင်အတွင်း အလယ်တည့်တည့်တွင် ထားပါ</span>
+              
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-inverse-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">videocam</span>
+              <span data-design-text-token="label-lg">ကင်မရာပြောင်းမည်</span>
+            </button>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="verify-enter-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-inverse-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">အတည်ပြုပြီး ခန်းမသို့ ဝင်ရောက်မည်</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Verification Checklist & Credential Summary (5 cols) -->
+        <aside class="lg:col-span-5 flex flex-col gap-gutter-md h-full">
+          <div class="p-gutter-xl rounded bg-light-primary-container border border-light-primary flex flex-col justify-between gap-gutter-lg h-full">
+            <div class="flex flex-col gap-gutter-lg">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-primary">စိစစ်အတည်ပြုမှု အဆင့်များ</h2>
+
+              <div class="flex flex-col gap-gutter-lg">
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-secondary-container mt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">၁။ ဟတ်ဝဲ Passkey ချိတ်ဆက်မှု</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-primary">ကိုယ်စားလှယ် ID ဖြင့် WebAuthn သော့ အတည်ပြုပြီးဖြစ်သည်</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-secondary-container mt-0.5" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">၂။ မဲပေးပိုင်ခွင့် အတည်ပြုချက်</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-primary">ပြည်ထောင်စုလွှတ်တော် ကိုယ်စားလှယ် · မဲ ၁ မဲ</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-lg text-light-inverse-primary mt-0.5" aria-hidden="true">pending</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary">၃။ AI သက်ရှိထင်ရှားရှိမှုနှင့် မျက်နှာတိုက်ဆိုင်စစ်ဆေးခြင်း</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-primary">ပုံရိပ်ဖမ်းယူအတည်ပြုရန် စောင့်ဆိုင်းနေပါသည်</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

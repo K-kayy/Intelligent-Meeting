@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Meeting &amp; Voting Room — Quorum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#00236F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A8A',
+        'light-on-primary-container': '#90A8FF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#004D47',
+        'light-tertiary': '#4B1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E1EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#6B6D78',
+        'light-outline-variant': '#C5C5D3',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#90A8FF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#00504A',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C5C5D3',
+        'dark-outline': '#8F909D',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4059AA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Governance Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_vote</span>
+            </div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Quorum</span>
+          </div>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="#" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Dashboard</span>
+            </a>
+            <a href="#" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-variant text-light-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Voting Room</span>
+            </a>
+            <a href="#" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Audit Log</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Quorum: 18/24</span>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified_user</span>
+            <span data-design-text-token="label-md">AI Verified</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Voting Room -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left: Active Motion & Electronic Ballot (8 cols) -->
+      <section class="lg:col-span-8 flex flex-col gap-gutter-md">
+
+        <!-- Live Motion Banner -->
+        <div class="p-gutter-lg rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">Voting Open</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">MOTION 2026-14</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs text-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">timer</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">04:18 remaining</span>
+            </div>
+          </div>
+
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">FY2027 Capital Allocation Framework</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose">
+            Approve the $42.5M capital expenditure envelope for FY2027, including 18% reserve allocation for AI infrastructure and compliance automation. Requires simple majority (&gt;50%).
+          </p>
+
+          <!-- Electronic Ballot Options -->
+          <div role="radiogroup" aria-label="Ballot choices" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+            <button type="button" class="ballot-option p-gutter-md rounded border-2 border-light-primary bg-light-surface-variant text-left flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary">Approve</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">check_circle</span>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Vote in favor of resolution</span>
+            </button>
+
+            <button type="button" class="ballot-option p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary text-left flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Oppose</span>
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Vote against resolution</span>
+            </button>
+
+            <button type="button" class="ballot-option p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary text-left flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Abstain</span>
+                <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Record formal abstention</span>
+            </button>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Encrypted ballot · Secret roll</span>
+
+            <!-- COMPONENT: button-with-icon -->
+            <button id="cast-ballot-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">how_to_vote</span>
+              <span data-design-text-token="label-lg">Cast signed ballot</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chair Controls Bar (Visible for Chair / Secretary) -->
+        <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">gavel</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Chair Procedural Controls</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">14 / 18 ballots received</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Extend +2m</span>
+            </button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-error text-light-on-error font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md">Close ballot</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Meeting Agenda & Speaker Queue (4 cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Session Agenda</h2>
+          <ol class="flex flex-col gap-gutter-sm">
+            <li class="p-gutter-sm rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">1. Call to Order &amp; AI Roll Call</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Done</span>
+            </li>
+            <li class="p-gutter-sm rounded bg-light-surface-variant border border-light-primary flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">2. FY2027 Capital Allocation</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Voting</span>
+            </li>
+            <li class="p-gutter-sm rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">3. Audit Committee Charter</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Next</span>
+            </li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.ballot-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ballot-option').forEach((b) => {
+          b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-variant');
+          b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          b.querySelector('.material-symbols-outlined').textContent = 'radio_button_unchecked';
+        });
+        btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+        btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-variant');
+        btn.querySelector('.material-symbols-outlined').textContent = 'check_circle';
+      });
+    });
+  </script>
+
+
+</body></html>

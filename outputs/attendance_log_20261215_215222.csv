@@ -1,0 +1,222 @@
+timestamp,Member_ID,Name,Seat,Role,Attendance,Source
+2026-12-15 14:05:07,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:07:37,MP-25,Daw Ju Thet Chal Soe,F-1,Member,PRESENT,Face Recognition
+2026-12-15 14:09:15,MP-12,Daw Shwe Ni Win,C-2,Member,PRESENT,Face Recognition
+2026-12-15 14:09:17,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:20,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:24,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:34,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:34,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:42,MP-06,Naw Morry Wint Wint Tun,B-1,Member,PRESENT,Face Recognition
+2026-12-15 14:16:46,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:49,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:16:49,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:52,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:16:52,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:16:56,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:16:56,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:07,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:17:08,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:17,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:18,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:17:18,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:18,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:21,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:26,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:17:27,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:27,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:17:27,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:28,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:28,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:17:28,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:29,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:29,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:17:30,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:30,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:31,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:34,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 14:17:35,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:37,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:38,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:38,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:39,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:39,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:40,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:57,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 14:17:57,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:58,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 14:17:58,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:17:59,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 14:17:59,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:00,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:02,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 14:18:02,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:03,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:08,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 14:18:08,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:09,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 14:18:09,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:10,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 14:18:10,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:14,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:14,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:14,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:15,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:17,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:18,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:18,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:19,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:19,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:20,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:21,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:22,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:22,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:23,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:24,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:24,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:24,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:25,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:29,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:29,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:32,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:32,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:35,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:35,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:36,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:36,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:37,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:37,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:37,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:37,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:38,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:38,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:39,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:18:39,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:18:39,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 14:59:34,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:59:38,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 14:59:40,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 14:59:56,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 14:59:56,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:00:18,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:00:18,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:00:33,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:00:40,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:00:46,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:00:53,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:01:19,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:01:20,MP-26,U Zaw Latt,F-2,Member,PRESENT,Face Recognition
+2026-12-15 15:01:25,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:02:49,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:02:56,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:18,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:18,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:18,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:24,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:25,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:29,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 15:03:29,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:30,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:30,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:30,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:30,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:31,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:31,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:31,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:33,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:33,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:34,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:35,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:35,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:36,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:36,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:36,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:37,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:37,MP-18,U Toe Khant,D-4,Member,PRESENT,Face Recognition
+2026-12-15 15:03:38,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:38,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:38,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:39,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:39,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:40,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:40,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:40,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:41,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:41,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:41,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:41,MP-02,Daw Khin Khin Thin,A-2,Member,PRESENT,Face Recognition
+2026-12-15 15:03:41,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:42,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:43,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 15:03:48,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 15:04:04,,U Thet Naing Tun,-,Admin,PRESENT,Face Recognition
+2026-12-15 20:52:23,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 21:01:28,MP-16,Daw Hnin Yu Mon,D-2,Member,PRESENT,Face Recognition
+2026-12-15 21:01:45,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 21:45:08,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,PRESENT,Face Recognition
+2026-12-15 21:45:49,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition
+2026-12-15 21:49:57,MP-01,Daw Thet Nandar Win,A-1,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-02,Daw Khin Khin Thin,A-2,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-03,Daw Thin Myat Mon,A-3,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-04,U Wunna Aung,A-4,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-05,Daw Ei Thinzar Phyo Oo,A-5,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-06,Naw Morry Wint Wint Tun,B-1,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-08,Daw Khin Nandar Myo,B-3,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-09,Dr. Yee Phyo Mon,B-4,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-10,Daw Hnin Khet Wai,B-5,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-11,Daw Aye Aye Aung,C-1,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-12,Daw Shwe Ni Win,C-2,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-13,U Aung Myint Myat,C-3,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-14,Daw Thidar Pyae,C-4,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-15,Daw Hsu Htoo Naing,D-1,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-16,Daw Hnin Yu Mon,D-2,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-17,Daw Hnin Hnin Wai,D-3,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-18,U Toe Khant,D-4,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-19,U Sixx Ye Yint,D-5,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-20,U Ye Htut Hlaing,E-1,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-21,Daw Win Pa Pa,E-2,Admin,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-22,U Aung Ko Oo,E-3,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-23,U Min Naing,E-4,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-24,U Lin Ko,E-5,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-25,Daw Ju Thet Chal Soe,F-1,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-26,U Zaw Latt,F-2,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-27,Daw Yoon Thiri Wai,F-3,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-28,Daw Theingi Oo,F-4,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-29,Saw Nay Linn Htet,F-5,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,MP-30,Daw Ei Thet Htar Kyaw,G-1,Member,ABSENT,Session Reset
+2026-12-15 21:49:57,,Dr. Zu Zu Aung,-,Admin,ABSENT,Session Reset
+2026-12-15 21:49:57,,U Thet Naing Tun,-,Admin,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-01,Daw Thet Nandar Win,A-1,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-02,Daw Khin Khin Thin,A-2,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-03,Daw Thin Myat Mon,A-3,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-04,U Wunna Aung,A-4,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-05,Daw Ei Thinzar Phyo Oo,A-5,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-06,Naw Morry Wint Wint Tun,B-1,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-07,Daw Thet Htar Hay Mun,B-2,Admin,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-08,Daw Khin Nandar Myo,B-3,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-09,Dr. Yee Phyo Mon,B-4,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-10,Daw Hnin Khet Wai,B-5,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-11,Daw Aye Aye Aung,C-1,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-12,Daw Shwe Ni Win,C-2,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-13,U Aung Myint Myat,C-3,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-14,Daw Thidar Pyae,C-4,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-15,Daw Hsu Htoo Naing,D-1,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-16,Daw Hnin Yu Mon,D-2,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-17,Daw Hnin Hnin Wai,D-3,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-18,U Toe Khant,D-4,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-19,U Sixx Ye Yint,D-5,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-20,U Ye Htut Hlaing,E-1,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-21,Daw Win Pa Pa,E-2,Admin,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-22,U Aung Ko Oo,E-3,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-23,U Min Naing,E-4,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-24,U Lin Ko,E-5,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-25,Daw Ju Thet Chal Soe,F-1,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-26,U Zaw Latt,F-2,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-27,Daw Yoon Thiri Wai,F-3,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-28,Daw Theingi Oo,F-4,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-29,Saw Nay Linn Htet,F-5,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,MP-30,Daw Ei Thet Htar Kyaw,G-1,Member,ABSENT,Session Reset
+2026-12-15 21:50:07,,Dr. Zu Zu Aung,-,Admin,ABSENT,Session Reset
+2026-12-15 21:50:07,,U Thet Naing Tun,-,Admin,ABSENT,Session Reset
+2026-12-15 21:50:22,MP-21,Daw Win Pa Pa,E-2,Admin,PRESENT,Face Recognition

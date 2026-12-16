@@ -1,0 +1,13 @@
+streamlit
+deepface
+tensorflow
+tf-keras
+opencv-python-headless
+numpy
+pandas
+openpyxl
+python-docx
+supabase
+google-genai
+PyMuPDF
+python-dotenv
